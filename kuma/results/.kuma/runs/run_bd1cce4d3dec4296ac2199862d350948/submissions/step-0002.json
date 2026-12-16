@@ -1,0 +1,96 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Agent plan: go to kitchen -> search drawer\nYou go to Kitchen.\n~ You step into the warm kitchen, copper pots glinting over the stove and the scent of fresh bread filling the air. Martha Cole is at the sink, her hands resting near an open drawer, eyes flickering toward you.\nPeople here: Martha Cole (cook)\nThings to search: drawer\nOther locations: Study [study], Rose Garden [garden], Library [library], Wine Cellar [cellar] (locked)\nYou search the drawer.\nEvidence found: Cellar key - A heavy iron key labelled CELLAR. (found in the drawer)\n[Changes] You can now access Wine Cellar\n>> You show the heavy iron key to Martha, and she eyes it warily, whispering that the wine cellar has been locked for years and that only someone who knew the house well would have a key. The sudden revelation of a new location to explore sharpens your focus, and you feel a quiet surge of confidence as your reputation rises for uncovering key evidence. Martha steps back, glancing toward the study, as the possibility of a hidden motive lingers in the stale air.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_bd1cce4d3dec4296ac2199862d350948",
+      "case_id": "java-course-preflight",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_bd1cce4d3dec4296ac2199862d350948",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-d3ccd7a692dbbe577296abade7bd9f40",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "990c5b38fab1b61c8707070e5e2509f185b03e70f5c819347048fc2c28360bcc",
+          "size_bytes": 208,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "2e521f4f3c240fdeec5f4e000ebea0d101f6ae7d24281d4d99658bf83db74f8b"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}
