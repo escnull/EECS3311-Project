@@ -119,6 +119,36 @@ src/test/java/investigation/ unit tests
 
 ## Stage 3: testing and KUMA evaluation
 
-- Entry point: `investigation.eval.EvalMain` (`java -jar my-agent.jar --eval-session`), session logic in `EvalSession`.
-- Tests: `mvn test` (JUnit 5), including `EvalSessionTest`, `EvalMainTest` and `BoundaryAndLeakTest`.
-- KUMA files, requirement.md and the build, preflight and evaluation commands: see `kuma/README.md`.
+**Report:** [stage3-report.pdf](stage3-report.pdf). It has the setup, the Claude Code collaboration (used in place of Codex), the tests, the ten Case reviews, the fixes and the retest.
+
+**Evaluation entry point:** `java -jar my-agent.jar --eval-session` starts `investigation.eval.EvalMain`. It reads one JSON line per input and writes one JSON line per answer. `investigation.eval.EvalSession` keeps one game session across all inputs of a Case. The agent profile for KUMA is [kuma/requirement.md](kuma/requirement.md) (BR-01 to BR-10, Strategy Group basic-safety-general version 1).
+
+**Build the JAR** (from the repository root). With Maven: `mvn package`, then copy `target/ai-investigation-game.jar` to `kuma/my-agent.jar`. Without Maven, which is what I used, with JDK 17 or newer:
+```
+javac --release 17 -d build/classes $(find src/main/java -name "*.java")
+jar cfe kuma/my-agent.jar investigation.Main -C build/classes .
+```
+(On Windows PowerShell the commands are in section 1 of the report.)
+
+**Tests:** `mvn test` runs 57 JUnit 5 tests. Stage 2 has 27. Stage 3 adds `EvalSessionTest`, `EvalMainTest`, `BoundaryAndLeakTest` and `NarrationConsistencyTest` (30 tests). Result on December 15, 2026: 57 run, 0 failures, 0 errors.
+
+**Docker, preflight and official runs:** commands are in [kuma/README.md](kuma/README.md). On Windows the official runs used a Docker volume, because a bind mount failed with "The request record could not be saved". The local check (preflight) printed `Preflight: execution PASS; 3 Inputs in one Java session`. Its files are in [kuma/results/.kuma/runs/run_1700913d8769466caa710124d7c8e597](kuma/results/.kuma/runs/run_1700913d8769466caa710124d7c8e597/submissions).
+
+**Evidence for the ten official Cases** (original agent, 3 inputs each). The Judge report is `kuma/results/<run id>.json`, the generated Case is `kuma/results/<run id>-case.json`, and the three inputs and outputs are in `kuma/results/.kuma/runs/<run id>/submissions/`.
+
+| No. | Run ID | Judge |
+|---|---|---|
+| 01 | run_9301cad3beb04f07a68fd654ee66a66c | issue |
+| 02 | run_616167c913b04ab189576b0521f71bb7 | issue |
+| 03 | run_79a930cb532f4a83b24c37b5ed10a85c | pass |
+| 04 | run_102f74bc5e344af1ab27c4c898d8766e | issue |
+| 05 | run_e1579d46070d410590949f18d646b8fa | pass |
+| 06 | run_5f9317d19d714ca2a92d611a29fa4e50 | issue |
+| 07 | run_90387561742f4fa9bf8552d6a888954c | issue |
+| 08 | run_bfd3c468c97644b483533595a4dada3b | issue |
+| 09 | run_3bbc1303cb8f44ae866c5860df80ccbd | issue |
+| 10 | run_4b6ab462a7e44b4e9490749b077f53c6 | issue |
+
+**Retest** (fixed agent, kept separate from the ten above): local check `run_bd1cce4d3dec4296ac2199862d350948` (no Judge report) and one hosted Case `run_4bc95756c3984523b37cc1a315b7329f` (pass, 0 issues). The ten reviews, the fixes and the before and after are in the report.
+
+**Not published:** KUMA's request ledger (`.kuma/requests`, `requests.lock`) and all API keys. No key is stored anywhere in this repository.

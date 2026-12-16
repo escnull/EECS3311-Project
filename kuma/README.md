@@ -32,6 +32,7 @@ PowerShell: set the same names with `$env:NAME = '...'` and use `--mount "type=b
 Do not set PREFLIGHT_MOCK_MODEL.
 
 ## 3. Official run (one Case per command; repeat until there are ten distinct run IDs)
+On Windows with Docker Desktop, replace the bind mount with a named volume (`--mount "type=volume,source=kuma-results,target=/results"`), then copy it out with `docker run --rm --mount "type=volume,source=kuma-results,target=/r" --mount "type=bind,source=$PWD/results,target=/out" java-agent-eval:course cp -r /r/. /out/`. A bind mount fails there with "The request record could not be saved".
 ```bash
 read -rsp 'KUMA API key: ' KUMA_API_KEY; echo; export KUMA_API_KEY
 export KUMA_MAX_STEPS=3
