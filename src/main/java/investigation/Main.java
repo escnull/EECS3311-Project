@@ -13,12 +13,17 @@ import investigation.model.Game;
 import investigation.ui.GameCLI;
 import investigation.ui.GameGUI;
 
-/** Entry point. Starts the GUI by default, or the CLI with --cli. Add --offline to run without an LLM. */
+/** Entry point. Starts the GUI by default, or the CLI with --cli. Add --offline to run without an LLM.
+ * --eval-session runs the KUMA evaluation protocol (JSON lines on stdin/stdout). */
 public final class Main {
     private Main() { }
 
     public static void main(String[] args) {
         List<String> flags = Arrays.asList(args);
+        if (flags.contains("--eval-session")) {
+            investigation.eval.EvalMain.run();
+            return;
+        }
         AppConfig config = AppConfig.load();
         if (flags.contains("--offline")) {
             config.set("LLM_PROVIDER", "offline");

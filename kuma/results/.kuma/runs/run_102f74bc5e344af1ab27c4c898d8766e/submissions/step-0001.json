@@ -1,0 +1,104 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "Agent plan: go to kitchen -> search drawer\nYou go to Kitchen.\n~ You step into the warm kitchen, copper pots glinting above the scent of fresh bread while Martha Cole hums at the stove, polishing a drawer. The air is thick with the comforting aroma of baking, and the hum of the cook’s domain settles around you.\nPeople here: Martha Cole (cook)\nThings to search: drawer\nOther locations: Study [study], Rose Garden [garden], Library [library], Wine Cellar [cellar] (locked)\nYou search the drawer.\nEvidence found: Cellar key - A heavy iron key labelled CELLAR. (found in the drawer)\n[Changes] You can now access Wine Cellar\n>> You feel the weight of the iron cellar key in your hand, and the butler’s eyes flicker with a mix of apprehension and curiosity as he whispers that the wine cellar has been sealed for years. Clara steps back, her face pale, muttering that the key might unlock secrets the family hoped stayed buried, while Felix and Martha exchange uneasy glances, aware that the cellar could hold clues the bitter tea alone cannot explain.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_102f74bc5e344af1ab27c4c898d8766e",
+      "case_id": "case_8cb18c99f59246cdba920a76df56efe3",
+      "input_id": "step-2",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_102f74bc5e344af1ab27c4c898d8766e",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-869f35a1e70f7f9c2ed201ea8cc37430",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "461304cf12808b43363c605de88deb76d7ea48110485290258d6167ca56e3e84",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "2e6ac98ab45d41a1d7d86cadc445e912ab17d80988ca79be94666d74131336fa"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

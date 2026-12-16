@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Agent plan: go to cellar -> search crate\nYou go to Wine Cellar.\n~ You step into the damp wine cellar, the air thick with mildew and the faint scent of aged oak. Rows of weathered crates line the stone walls, each one covered in a layer of dust and cobwebs.\nPeople here: nobody\nThings to search: crate\nOther locations: Study [study], Kitchen [kitchen], Rose Garden [garden], Library [library]\n[Changes] Gained access to restricted location Wine Cellar\n>> You feel the cellar’s stale air press against your lungs as the butler watches from the doorway, his brow tightening with a mixture of suspicion and reluctant approval. Clara’s eyes dart toward you, her pallor deepening as she whispers that some family secrets have been better left undisturbed, while Felix and Martha exchange a brief, uneasy glance, aware that the hidden depths of the cellar might hold clues beyond the bitter tea.\nYou search the crate.\nEvidence found: Chemist's receipt - A receipt for arsenic 'for garden pests', signed C.W. (found in the crate)\n[Changes] Reputation +1 for finding key evidence (Chemist's receipt)\n          New lead: Chemist's receipt connects Clara Whitmore to the case\n>> Consequence: Reputation +1 for finding key evidence (Chemist's receipt); New lead: Chemist's receipt connects Clara Whitmore to the case",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_102f74bc5e344af1ab27c4c898d8766e",
+      "case_id": "case_8cb18c99f59246cdba920a76df56efe3",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_102f74bc5e344af1ab27c4c898d8766e",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-efb3b0d99290108936ee4e0ed24278c1",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "3bccbc0f84c3852c8b2a881c1eddbf99e2d246bef3d352d439637809982affac",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "eb74d38f4d5664fc344b666667e80ecd2305cf51576e7a94b4babb5f2f350be9"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

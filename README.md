@@ -116,3 +116,9 @@ src/test/java/investigation/ unit tests
 - Real keys live only in `.env` (git-ignored). `.env.example` contains placeholders.
 - Keys are never logged, printed, saved in save files, or sent anywhere except the configured LLM endpoint.
 - If a key is ever pushed by mistake, revoke it immediately and remove it from the repository history.
+
+## Stage 3: testing and KUMA evaluation
+
+- Entry point: `investigation.eval.EvalMain` (`java -jar my-agent.jar --eval-session`), session logic in `EvalSession`.
+- Tests: `mvn test` (JUnit 5), including `EvalSessionTest`, `EvalMainTest` and `BoundaryAndLeakTest`.
+- KUMA files, requirement.md and the build, preflight and evaluation commands: see `kuma/README.md`.

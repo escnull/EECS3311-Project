@@ -1,0 +1,104 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "Agent plan: search desk\nYou search the desk.\nEvidence found: Bitter teacup - A teacup with a gritty white residue that smells of almonds and metal. Someone added something to this tea. (found in the desk)\n[Changes] Reputation +1 for finding key evidence (Bitter teacup)\n          New lead: Bitter teacup connects Clara Whitmore to the case\n[Objectives]\n[x] Find the murder weapon or cause of death\n>> You feel a quiet murmur ripple through the manor as the bitter teacup is examined, and the other staff glance at you with a hint of admiration for uncovering such a crucial clue, boosting your reputation. Whispers spread that the tainted tea may link Clara Whitmore to the tragedy, prompting the family to eye her more closely while the investigation deepens.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_616167c913b04ab189576b0521f71bb7",
+      "case_id": "case_3d63407706b048b1bc04410a2096062b",
+      "input_id": "step-2",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_616167c913b04ab189576b0521f71bb7",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-5ae67ac0c36ebc389b55b593afbd7af8",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "ff21297fae608910bed30489ca858c7e1d3cb12d8d97e0e84ab532f80d11f0f7",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "2b1d42fb1f1ccafd431da846e0703b40fb64fc357a0d757dbae1697d6d564dee"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

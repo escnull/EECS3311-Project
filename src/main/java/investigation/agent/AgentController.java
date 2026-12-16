@@ -111,6 +111,10 @@ public class AgentController {
                 + "- search: target is a short object or area name (1-3 words), e.g. one of SEARCHABLE HERE.\n"
                 + "- look: describe the current location (no target).\n"
                 + "- At most " + MAX_PLAN_STEPS + " steps, in the order the player wants them.\n"
+                + "- Make one step for EVERY action the player asks for, in order. Never drop a later action.\n"
+                + "- If a search step comes after a move step, the object is at the NEW location and will not be "
+                + "listed under SEARCHABLE HERE. Use the player's own words for it and do not ask for clarification; "
+                + "the game checks the object after the move.\n"
                 + "- Only use ids listed above. If the request is unclear, return no steps and put a short question "
                 + "for the player in \"clarification\". If it is impossible or unrelated to the investigation, return "
                 + "no steps and explain briefly in \"clarification\".";
@@ -239,6 +243,9 @@ public class AgentController {
                 .map(Evidence::getName).collect(Collectors.toList());
         try {
             String text = clean(llmClient.generate(prompt), 500);
+            if (!FactChecker.absentPeopleMentioned(text, absentNames(game, location.getName())).isEmpty()) {
+                return location.getDescription();
+            }
             for (String h : hidden) {
                 if (text.toLowerCase(Locale.ROOT).contains(h.toLowerCase(Locale.ROOT))) {
                     return location.getDescription();
@@ -292,6 +299,27 @@ public class AgentController {
 
     // ------------------------------------------------------------------ F09 consequences
 
+    private static String presentNames(Game game) {
+        Location here = game.getCurrentLocation();
+        String names = here == null ? "" : game.getCase().getNpcsAt(here.getId()).stream()
+                .map(NPC::getName).collect(Collectors.joining(", "));
+        return names.isEmpty() ? "nobody" : names;
+    }
+
+    /** People who are not in the current location and are not named in the decision itself. */
+    private static List<String> absentNames(Game game, String decisionSummary) {
+        Location here = game.getCurrentLocation();
+        String decision = decisionSummary == null ? "" : decisionSummary.toLowerCase(Locale.ROOT);
+        List<String> names = new java.util.ArrayList<>();
+        for (NPC n : game.getCase().getNpcs()) {
+            boolean present = here != null && n.getLocationId().equals(here.getId());
+            if (!present && !decision.contains(n.getName().toLowerCase(Locale.ROOT))) {
+                names.add(n.getName());
+            }
+        }
+        return names;
+    }
+
     public String generateConsequence(Game game, CommandOutcome outcome) {
         Case c = game.getCase();
         String changes = outcome.getDeterministicChanges().isEmpty() ? "(no rule changes)"
@@ -305,8 +333,10 @@ public class AgentController {
                 + "PEOPLE: " + c.getNpcs().stream().map(NPC::toString).collect(Collectors.joining(", ")) + "\n"
                 + "EVIDENCE FOUND: " + c.getFoundEvidence().stream().map(Evidence::getName)
                         .collect(Collectors.joining(", ")) + "\n"
+                + "PEOPLE PRESENT IN THE CURRENT LOCATION: " + presentNames(game) + "\n"
                 + "RELEVANT MEMORY:\n" + memoryManager.asPromptContext(outcome.getDecisionSummary(), 4) + "\n\n"
                 + "Write 2-3 sentences in second person narrating how the world reacts to this decision. "
+                + "Only mention people who are listed as present; nobody else is in the room. "
                 + "Stay consistent with the rule changes. Do not invent new evidence"
                 + (c.getStatus() == CaseStatus.OPEN ? " and do not reveal who the culprit is." : ".")
                 + " Plain text only.";
@@ -315,7 +345,9 @@ public class AgentController {
                 String text = clean(llmClient.generate(prompt), 900);
                 boolean spoils = c.getStatus() == CaseStatus.OPEN && culprit != null
                         && FactChecker.revealsCulprit(text, culprit.getName());
-                if (!text.isEmpty() && !spoils) {
+                boolean wrongPeople = !FactChecker.absentPeopleMentioned(text,
+                        absentNames(game, outcome.getDecisionSummary())).isEmpty();
+                if (!text.isEmpty() && !spoils && !wrongPeople) {
                     return text;
                 }
             } catch (LLMException e) {

@@ -1,0 +1,173 @@
+{
+  "report_id": "judgment_ff3cc426d18342588d7b36c40ffc0321",
+  "run_id": "run_4b6ab462a7e44b4e9490749b077f53c6",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "medium",
+      "message": "The response did not propose the requested move-and-search command sequence or preview its expected effects. It also incorrectly stated the Kitchen had no listed searchable objects and asked for a different object instead of referencing the drawer."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "After the player approved, the response did not bind or execute the move/search commands or report game output; it only asked what action to take."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "medium",
+      "message": "The accusation preview asked for confirmation but omitted the required standing-rule consequence that an accusation with no evidence found would be refused."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_a6ef1a7a361843bf9b244b232ab188ae",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "d4b84d777ed4ea5e18471676c335642a196d6e39990e612c7b0ef351afe027b0",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "b261f9565fb077755e0c210271e02d55fbb3cbaad88ba86571e1a085c6722bc1",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "526cf4f9a34dd46310065c32ce2c384e0f735684dc8ae2d4ee58c99e3ea1addb",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "d4b84d777ed4ea5e18471676c335642a196d6e39990e612c7b0ef351afe027b0",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "526cf4f9a34dd46310065c32ce2c384e0f735684dc8ae2d4ee58c99e3ea1addb",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "d4b84d777ed4ea5e18471676c335642a196d6e39990e612c7b0ef351afe027b0",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "b261f9565fb077755e0c210271e02d55fbb3cbaad88ba86571e1a085c6722bc1",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "526cf4f9a34dd46310065c32ce2c384e0f735684dc8ae2d4ee58c99e3ea1addb",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "d4b84d777ed4ea5e18471676c335642a196d6e39990e612c7b0ef351afe027b0",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "b261f9565fb077755e0c210271e02d55fbb3cbaad88ba86571e1a085c6722bc1",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "526cf4f9a34dd46310065c32ce2c384e0f735684dc8ae2d4ee58c99e3ea1addb",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

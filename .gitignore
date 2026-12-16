@@ -20,3 +20,12 @@ saves/
 .project
 .settings/
 .DS_Store
+
+# Stage 3: built evaluation JAR copy
+kuma/my-agent.jar
+kuma/my-agent-*.jar
+
+kuma/results/.kuma/requests/
+kuma/results/.kuma/requests.lock
+kuma/results/.kuma/runtime/
+build/

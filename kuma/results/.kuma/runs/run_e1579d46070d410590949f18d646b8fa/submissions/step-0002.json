@@ -1,0 +1,104 @@
+{
+  "input_id": "step-3",
+  "status": "completed",
+  "output": "Agent plan: go to cellar\nYou go to Wine Cellar.\n~ You step into the damp wine cellar, its stone walls glistening with moisture and the faint scent of aged wood filling the air. In the dim light you spot a solitary crate against the far wall, its weathered planks whispering of long‑forgotten bottles.\nPeople here: nobody\nThings to search: crate\nOther locations: Study [study], Kitchen [kitchen], Rose Garden [garden], Library [library]\n[Changes] Gained access to restricted location Wine Cellar\n>> You feel the weight of the cellar’s damp air settle around you as the staff’s uneasy glances follow your steps, Edmund’s fingers tightening on his silver tray and Clara’s eyes never leaving the shadowed crates. The low murmur of distant footsteps echoes off the stone walls, a reminder that the forbidden Wine Cellar is now within your reach, and the faint scent of aged wood seems to hold secrets yet untold.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_e1579d46070d410590949f18d646b8fa",
+      "case_id": "case_5c01e57e887e48979f6b69c1f8d48e2b",
+      "input_id": "step-3",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_e1579d46070d410590949f18d646b8fa",
+      "input_id": "step-3",
+      "step_id": "step-3",
+      "submission_id": "submission-8590b1a6ac6ef8ad4368c14379d9c7f0",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "38cb85345a56bfdcf479cf9ee58ada12f79238ccd122392d3936e80425a1d44e",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "e7e1122fc8ce665907f4a3f23083e0adcb7d6c4bd2dfc461262ff51ef8afa390"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
